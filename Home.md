@@ -6,10 +6,40 @@ a clinical website for the iPulser device, aim to enable clinician to test diffe
 their patients as a base to a full clinical trial
 
 
-#feature list:
+# feature list:
 register as a trial manager
-build your trial / update / delete
-manage your patient list
+build your trial / update trial / delete trial
+build your treatment / update treatment / delete treatment
+
+# User Stories
+
+## Sign up
+As an unregistered and unauthorized user, I want to have the option to signup for an account to join Q-cord through the sign-up page.
+* When I arrive to the signup page:
+  * I want to enter my name, my education level, email address, and a new password on readable form.
+  * I want the site to successfully log me in and take me to the server page if I am at least 13 years old.
+* If I enter invalid information in the sign up page:
+  * I want the site to provide me with notifications about which input fields were invalid.
+  
+
+## Log in
+As a registered and authorized user, I want to verify authorization and log into iPulser clinician section through the login page.
+   * I want to enter my email address and password in a readable form.
+
+## Log out
+As a registered and authorized user, I want to log out through the log out button found on the server navigation bar.
+
+# trial
+As a registered and authorized user, I want to have the option to design a trial , try different treatment and save the treatments to my trial
+
+* As a user:
+  * I can design a trial and treatments
+  * I can see how many trials I have and with how many patients
+  * I can sign up a new patient with waver form
+  * I can connect to an iPulser device and operate it
+
+
+
 connect to iPulser device through bluetooth to treat your trial patients
 # Wire frame:  https://docs.google.com/presentation/d/18gtcmdieV-69wFRaNbf8AkQitFpXvz3e14fjdkQoaOo/edit?usp=sharing
 # API Documentation
