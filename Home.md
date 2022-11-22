@@ -330,7 +330,7 @@ Returns all the trials created by the current user.
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/trial/@me
+  * URL: /api/trials/@me
   * Body: none
 
 * Successful Response
@@ -356,6 +356,36 @@ Returns all the trials created by the current user.
     }
     ```
 
+Returns all the trials 
+
+* Require Authentication: true - admin (or if not admin so without patients details)
+* Request
+  * Method: GET
+  * URL: /api/trials
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "trials": [
+        {
+          "id": 1,
+          "subject": "lower back pain",
+          "trial_manager": userId,
+          "trial_scope": "patients ages 20-50 with lower back pain",
+          "description": "A song about the past.",
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+          
+        }
+      ]
+    }
+    ```
 
 ### Get details of a trial from an id
 
@@ -379,7 +409,7 @@ Returns the details of a song specified by its id.
           "subject": "lower back pain",
           "trial_manager": userId,
           "trial_scope": "patients ages 20-50 with lower back pain",
-          "description": "A song about the past.",
+          "description": "double-blind",
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36",
           
@@ -412,38 +442,29 @@ Returns the details of a song specified by its id.
 
 ### Create a trial
 
-Creates and returns a new song with or without an album.
+Creates and returns a new trial.
 
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/songs
+  * URL: /api/trials
   * Headers:
     * Content-Type: application/json
   * Body without an album:
 
     ```json
     {
-      "title": "Yesterday",
-      "description": "A song about the past.",
-      "url": "audio url",
-      "imageUrl": "image url",
-      "albumId": null
-    }
+          
+          "subject": "lower back pain",
+          "trial_manager": userId,
+          "trial_scope": "patients ages 20-50 with lower back pain",
+          "description": "double-blind",
+          
+          
+        }
     ```
 
-  * Body with an album:
-
-    ```json
-    {
-      "title": "Tomorrow",
-      "description": "A song about the future.",
-      "url": "audio url",
-      "imageUrl": "image url",
-      "albumId": 1
-    }
-    ```
-
+ 
 * Successful Response
   * Status Code: 201
   * Headers:
@@ -452,16 +473,15 @@ Creates and returns a new song with or without an album.
 
     ```json
     {
-      "id": 1,
-      "userId": 1,
-      "albumId": null,
-      "title": "Yesterday",
-      "description": "A song about the past.",
-      "url": "audio url",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36",
-      "imageUrl": "image url"
-    }
+          "id": 1,
+          "subject": "lower back pain",
+          "trial_manager": userId,
+          "trial_scope": "patients ages 20-50 with lower back pain",
+          "description": "double-blind",
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+          
+        }
     ```
 
 * Error Response: Body validation error
@@ -475,47 +495,36 @@ Creates and returns a new song with or without an album.
       "message": "Validation Error",
       "statusCode": 400,
       "errors": {
-        "title": "Song title is required",
-        "url": "Audio is required"
+        "subject": "trial subject is required",
+        "trial scope": "trial scope is required"
+
       }
     }
     ```
 
-* Error response: Couldn't find an Album with the specified albumId if albumId
-  is not null
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+   
+### Edit a trial
 
-    ```json
-    {
-      "message": "Album couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-### Edit a Song
-
-Updates and returns an existing song.
+Updates and returns an existing trial.
 
 * Require Authentication: true
 * Require proper authorization: Song must belong to the current user
 * Request
   * Method: PUT
-  * URL: /api/songs/:songId
+  * URL: /api/trials/:trialId
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "title": "Yesterday",
-      "description": "A song about the past.",
-      "url": "audio url",
-      "imageUrl": "image url",
-      "albumId": null
-    }
+          
+          "subject": "lower back pain",
+          "trial_scope": "patients ages 20-50 with lower back pain",
+          "description": "double-blind",
+          
+          
+        }
     ```
 
 * Successful Response
@@ -526,16 +535,15 @@ Updates and returns an existing song.
 
     ```json
     {
-      "id": 1,
-      "userId": 1,
-      "albumId": null,
-      "title": "Yesterday",
-      "description": "A song about the past.",
-      "url": "audio url",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 20:00:00",
-      "imageUrl": "image url"
-    }
+          "id": 1,
+          "subject": "lower back pain",
+          "trial_manager": userId,
+          "trial_scope": "patients ages 20-50 with lower back pain",
+          "description": "double-blind",
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+          
+        }
     ```
 
 * Error Response: Body validation error
@@ -549,13 +557,13 @@ Updates and returns an existing song.
       "message": "Validation Error",
       "statusCode": 400,
       "errors": {
-        "title": "Song title is required",
-        "url": "Audio is required"
+        "subject": "trial subject is required",
+        "trial scope": "trial scope is required"
       }
     }
     ```
 
-* Error response: Couldn't find a Song with the specified id
+* Error response: Couldn't find a trial with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -563,20 +571,20 @@ Updates and returns an existing song.
 
     ```json
     {
-      "message": "Song couldn't be found",
+      "message": "trial couldn't be found",
       "statusCode": 404
     }
     ```
 
-### Delete a Song
+### Delete a  trial
 
-Deletes an existing song.
+Deletes an existing trial.
 
 * Require Authentication: true
 * Require proper authorization: Song must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /api/songs/:songId
+  * URL: /api/trials/:trialId
   * Body: none
 
 * Successful Response
@@ -592,7 +600,7 @@ Deletes an existing song.
     }
     ```
 
-* Error response: Couldn't find a Song with the specified id
+* Error response: Couldn't find a trial with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -600,7 +608,7 @@ Deletes an existing song.
 
     ```json
     {
-      "message": "Song couldn't be found",
+      "message": "trial couldn't be found",
       "statusCode": 404
     }
     ```
