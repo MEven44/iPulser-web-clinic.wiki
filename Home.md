@@ -11,7 +11,7 @@ register as a trial manager
 build your trial / update / delete
 manage your patient list
 connect to iPulser device through bluetooth to treat your trial patients
-
+# Wire frame:  https://docs.google.com/presentation/d/18gtcmdieV-69wFRaNbf8AkQitFpXvz3e14fjdkQoaOo/edit?usp=sharing
 # API Documentation
 
 * Request: endpoints that require authentication
@@ -159,7 +159,7 @@ user's information.
     {
       "name": "John",
       "edu": "Smith",
-      "specialty": "sport-medicie",
+      "specialty": "sport-medicine",
       "email": "john.smith@gmail.com",
       "password": "secret password"
       "confirm-password": "secret password"
@@ -321,7 +321,7 @@ Returns the details of a patient specified by its id.
     ```
 
 
-trials
+##trials
 
 ### Get all trials created by the Current User
 
@@ -613,7 +613,358 @@ Deletes an existing trial.
     }
     ```
 
+##treatments
 
+### Get all treatments created by the Current User
+
+Returns all the treatments created by the current user.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/treatments/@me
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+       "id": "1",
+       "frequencies": ??
+       "time":
+    user: {
+        "id":userId
+        "name":"userName"
+        "edu":"user education"
+        }
+     patient: [ 
+           { "id":"patientId"
+             "complaints":"complaints"
+            },
+           { "id":"patientId"
+             "complaints":"complaints"
+            }],
+     
+      "trials": [
+        {
+          "id": 1,
+          "subject": "lower back pain",
+          "trial_manager": userId,
+          "trial_scope": "patients ages 20-50 with lower back pain",
+          "description": "Double blind",
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+          
+        }
+      ]
+    }
+    ```
+### Get all treatments by trial id
+
+Returns all the treatments for a trial id
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/treatments/:trialId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+       "id": "1",
+       "frequencies": []
+       
+    user: {
+        "id":userId
+        "name":"userName"
+        "edu":"user education"
+        }
+     patient: [ 
+           { "id":"patientId"
+             "complaints":"complaints"
+            },
+           { "id":"patientId"
+             "complaints":"complaints"
+            }],
+     
+      "trial": [
+        {
+          "id": 1,
+          "subject": "lower back pain",
+          "trial_manager": userId,
+          "trial_scope": "patients ages 20-50 with lower back pain",
+          "description": "Double blind",
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+          
+        }
+      ]
+    }
+    ```
+
+* Error response: Couldn't find a trial with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "trial couldn't be found",
+      "statusCode": 404
+    }
+
+### Get details of a treatment from an id
+
+Returns the details of a treatment specified by its id.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/treatments/:treatmentsId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+          "id": 1,
+          "frequencies": [
+          "Freq-time1": "10,10",
+          "Freq-time2": "10,10"
+           ]
+          
+          
+        },
+     patients: {
+        "id": 1,
+        "complaint": "Time",
+        "age":"34"
+        "gender": man
+       },
+     trial: {
+      "id":"1"
+      "trial_manager":"userId"
+
+       },
+     }
+    ```
+
+* Error response: Couldn't find a trial with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "trial couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Create a treatment
+
+Creates and returns a new treatment.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/treatment/:trialId
+  * Headers:
+    * Content-Type: application/json
+ 
+
+    ```json
+    {
+          
+          "trialId": "trialId",
+     frequencies: {
+    ["freq-time1":"20,3", "freq-time2":"15,3", "freq-time3":"1.2,4"]
+     }
+          "comments": "frequencies for neck pain"
+          
+        }
+    ```
+
+ 
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+          "id": "treatmentId",
+          "trialId":"trialId",
+          "frequencies": {
+         ["freq-time1":"20,3", "freq-time2":"15,3", "freq-time3":"1.2,4"]
+           }
+          "trial_manager": userId,
+          "trial_scope": "patients ages 20-50 with lower back pain",
+          "description": "double-blind",
+          "treatment-comments":"comments"
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+          
+        }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "frequencies": "frequencies are required",
+        "comments": "comment is required"
+
+      }
+    }
+    ```
+* Error Response: couldn't find trial id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 404,
+      "errors": {
+        "message": "couldn't find trial id"
+        "status": 404
+
+      }
+    }
+    ```
+
+   
+### Edit a treatment
+
+Updates and returns an existing treatment.
+
+* Require Authentication: true
+* Require proper authorization: Song must belong to the current user
+* Request
+  * Method: PUT
+  * URL: /api/treatments/:trialId/:treatmentId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+          
+          "trialId": "trialId",
+     frequencies: {
+    ["freq-time1":"20,3", "freq-time2":"15,3", "freq-time3":"1.2,4"]
+     }
+          "comments": "frequencies for neck pain"
+          
+        }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+          "id": "treatmentId",
+          "trialId":"trialId",
+          "frequencies": {
+         ["freq-time1":"20,3", "freq-time2":"15,3", "freq-time3":"1.2,4"]
+           }
+          "trial_manager": userId,
+          "trial_scope": "patients ages 20-50 with lower back pain",
+          "description": "double-blind",
+          "treatment-comments":"comments"
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+          
+        }
+    ```
+
+* Error Response: couldn't find trial id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 404,
+      "errors": {
+        "message": "couldn't find trial id"
+        "status": 404
+
+      }
+    }
+    ```
+
+
+
+### Delete a  treatment
+
+Deletes an existing trial.
+
+* Require Authentication: true
+* Require proper authorization: Song must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/treatments/:trialId/:treatmentId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find a treatment with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "treatment couldn't be found",
+      "statusCode": 404
+    }
+    ```
 # Data Base schema
 
 ![on-the-stage data base schema]
