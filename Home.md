@@ -13,11 +13,6 @@ manage your patient list
 connect to iPulser device through bluetooth to treat your trial patients
 
 # API Documentation
-## USER AUTHENTICATION/AUTHORIZATION
-
-### All endpoints that require authentication
-
-All endpoints that require a current user to be logged in.
 
 * Request: endpoints that require authentication
 * Error Response: Require authentication
@@ -262,7 +257,7 @@ Returns all the patients of current user.
         {
           "id": 1,
           "name": 1,
-          "main_complaits": "pain",
+          "complaints": "pain",
           "comments": "Yesterday",
           "age": 34
           "gender": "man/women/trans",
@@ -271,6 +266,57 @@ Returns all the patients of current user.
           "trial_id": "trialsId",
         }
       ]
+    }
+    ```
+### Get details of a patient from an id
+
+Returns the details of a patient specified by its id.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/patients/:trialId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+          "id": 1,
+          "name": "lower back pain",
+          "comments": "athlete",
+          "complaints": "lower back pain",
+          "age": "34",
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+          
+        },
+     
+     treatments: {
+      frequencies:"30"
+      comments:"phase 1"
+       },
+     trials {
+      trialId: "trialId"
+      trial_scope: "trial_scope"
+       }
+     }
+    ```
+
+* Error response: Couldn't find a trial with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "patient couldn't be found",
+      "statusCode": 404
     }
     ```
 
