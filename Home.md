@@ -13,7 +13,551 @@ manage your patient list
 connect to iPulser device through bluetooth to treat your trial patients
 
 # API Documentation
+## USER AUTHENTICATION/AUTHORIZATION
 
+### All endpoints that require authentication
+
+All endpoints that require a current user to be logged in.
+
+* Request: endpoints that require authentication
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Authentication required",
+      "statusCode": 401
+    }
+    ```
+
+### All endpoints that require proper authorization
+
+All endpoints that require authentication and the current user does not have the
+correct role(s) or permission(s).
+
+* Request: endpoints that require proper authorization
+* Error Response: Require proper authorization
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Forbidden",
+      "statusCode": 403
+    }
+    ```
+
+### Get the Current User
+
+Returns the information about the current user that is logged in.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/session
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "Name": "John",
+      "expertise": "Smith",
+      "edu": "M.D"
+      "email": "john.smith@gmail.com",
+      
+    }
+    ```
+
+### Log In a User
+
+Logs in a current user with valid credentials and returns the current user's
+information.
+
+* Require Authentication: false
+* Request
+  * Method: POST
+  * URL: /api/session
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "email": "john.smith@gmail.com",
+      "password": "secret password"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "Name": "John",
+      "expertise": "Smith",
+      "edu": "M.D"
+      "email": "john.smith@gmail.com",
+      "token":
+      
+    }
+    ```
+
+* Error Response: Invalid credentials
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Invalid credentials",
+      "statusCode": 401
+    }
+    ```
+
+* Error response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "credential": "Email or username is required",
+        "password": "Password is required"
+      }
+    }
+    ```
+
+### Sign Up a User
+
+Creates a new user, logs them in as the current user, and returns the current
+user's information.
+
+* Require Authentication: false
+* Request
+  * Method: POST
+  * URL: /api/users
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "name": "John",
+      "edu": "Smith",
+      "specialty": "sport-medicie",
+      "email": "john.smith@gmail.com",
+      "password": "secret password"
+      "confirm-password": "secret password"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "firstName": "John",
+      "lastName": "Smith",
+      "username": "JohnSmith",
+      "email": "john.smith@gmail.com",
+      "token": ""
+    }
+    ```
+
+* Error response: User already exists with the specified email
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User already exists",
+      "statusCode": 403,
+      "errors": {
+        "email": "User with that email already exists"
+      }
+    }
+    ```
+
+* Error response: User already exists with the specified email
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User already exists",
+      "statusCode": 403,
+      "errors": {
+        "username": "User with that email already exists"
+      }
+    }
+    ```
+
+* Error response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "email": "Invalid email",
+        "name": "name is required",
+        
+      }
+    }
+    ```
+
+## patients
+
+### Get all patients of current user
+
+Returns all the patients of current user.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/patients/:userId
+  * Body: none
+  
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "patients": [
+        {
+          "id": 1,
+          "name": 1,
+          "main_complaits": "pain",
+          "comments": "Yesterday",
+          "age": 34
+          "gender": "man/women/trans",
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+          "trial_id": "trialsId",
+        }
+      ]
+    }
+    ```
+
+
+trials
+
+### Get all trials created by the Current User
+
+Returns all the trials created by the current user.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/trial/@me
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "trials": [
+        {
+          "id": 1,
+          "subject": "lower back pain",
+          "trial_manager": userId,
+          "trial_scope": "patients ages 20-50 with lower back pain",
+          "description": "A song about the past.",
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+          
+        }
+      ]
+    }
+    ```
+
+
+### Get details of a trial from an id
+
+Returns the details of a song specified by its id.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/trials/:trialId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+          "id": 1,
+          "subject": "lower back pain",
+          "trial_manager": userId,
+          "trial_scope": "patients ages 20-50 with lower back pain",
+          "description": "A song about the past.",
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+          
+        },
+     patients: {
+        "id": 1,
+        "complaint": "Time",
+        "age":"34"
+        "gender": man
+       },
+     treatments: {
+      frequencies:"30"
+      comments:"phase 1"
+       },
+     }
+    ```
+
+* Error response: Couldn't find a trial with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "trial couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Create a trial
+
+Creates and returns a new song with or without an album.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/songs
+  * Headers:
+    * Content-Type: application/json
+  * Body without an album:
+
+    ```json
+    {
+      "title": "Yesterday",
+      "description": "A song about the past.",
+      "url": "audio url",
+      "imageUrl": "image url",
+      "albumId": null
+    }
+    ```
+
+  * Body with an album:
+
+    ```json
+    {
+      "title": "Tomorrow",
+      "description": "A song about the future.",
+      "url": "audio url",
+      "imageUrl": "image url",
+      "albumId": 1
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "albumId": null,
+      "title": "Yesterday",
+      "description": "A song about the past.",
+      "url": "audio url",
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36",
+      "imageUrl": "image url"
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "title": "Song title is required",
+        "url": "Audio is required"
+      }
+    }
+    ```
+
+* Error response: Couldn't find an Album with the specified albumId if albumId
+  is not null
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Album couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Edit a Song
+
+Updates and returns an existing song.
+
+* Require Authentication: true
+* Require proper authorization: Song must belong to the current user
+* Request
+  * Method: PUT
+  * URL: /api/songs/:songId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "title": "Yesterday",
+      "description": "A song about the past.",
+      "url": "audio url",
+      "imageUrl": "image url",
+      "albumId": null
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "albumId": null,
+      "title": "Yesterday",
+      "description": "A song about the past.",
+      "url": "audio url",
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-20 20:00:00",
+      "imageUrl": "image url"
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "title": "Song title is required",
+        "url": "Audio is required"
+      }
+    }
+    ```
+
+* Error response: Couldn't find a Song with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Song couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Delete a Song
+
+Deletes an existing song.
+
+* Require Authentication: true
+* Require proper authorization: Song must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/songs/:songId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find a Song with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Song couldn't be found",
+      "statusCode": 404
+    }
+    ```
 
 
 # Data Base schema
