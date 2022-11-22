@@ -1,18 +1,18 @@
 Welcome to the iPulser-web-clinic wiki!
 
 # iPulser-web-clinic
-
+---
 a clinical website for the iPulser device, aim to enable clinician to test different modalities of the device on
 their patients as a base to a full clinical trial
 
 
 # feature list:
+---
 register as a trial manager
 build your trial / update trial / delete trial
 build your treatment / update treatment / delete treatment
 
-# User Stories
-
+## User Stories
 ## Sign up
 As an unregistered and unauthorized user, I want to have the option to signup for an account to be iPulser clinician.
 through the sign-up page.
@@ -52,8 +52,9 @@ As a registered and authorized user, I want to have the option to design a treat
 
 
 connect to iPulser device through bluetooth to treat your trial patients
-# Wire frame:  https://docs.google.com/presentation/d/18gtcmdieV-69wFRaNbf8AkQitFpXvz3e14fjdkQoaOo/edit?usp=sharing
-# API Documentation
+## [Wire frame](https://docs.google.com/presentation/d/18gtcmdieV-69wFRaNbf8AkQitFpXvz3e14fjdkQoaOo/edit?usp=sharing)
+## API Documentation
+---
 
 * Request: endpoints that require authentication
 * Error Response: Require authentication
