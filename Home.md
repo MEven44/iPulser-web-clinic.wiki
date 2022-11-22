@@ -14,10 +14,11 @@ build your treatment / update treatment / delete treatment
 # User Stories
 
 ## Sign up
-As an unregistered and unauthorized user, I want to have the option to signup for an account to join Q-cord through the sign-up page.
+As an unregistered and unauthorized user, I want to have the option to signup for an account to be iPulser clinician.
+through the sign-up page.
 * When I arrive to the signup page:
   * I want to enter my name, my education level, email address, and a new password on readable form.
-  * I want the site to successfully log me in and take me to the server page if I am at least 13 years old.
+  * I want the site to successfully log me in and take me to the server page.
 * If I enter invalid information in the sign up page:
   * I want the site to provide me with notifications about which input fields were invalid.
   
@@ -25,18 +26,28 @@ As an unregistered and unauthorized user, I want to have the option to signup fo
 ## Log in
 As a registered and authorized user, I want to verify authorization and log into iPulser clinician section through the login page.
    * I want to enter my email address and password in a readable form.
+   * I want to go to my own home page where I can start working
 
 ## Log out
 As a registered and authorized user, I want to log out through the log out button found on the server navigation bar.
 
-# trial
-As a registered and authorized user, I want to have the option to design a trial , try different treatment and save the treatments to my trial
+## design trials
+As a registered and authorized user, I want to have the option to design a trial
+  * As a user I can create my own trial
+  * I can describe my trial scope
+  * I can describe the trial in my own words
+  * I can update a trial details
+  * I can delete a trial
 
-* As a user:
-  * I can design a trial and treatments
-  * I can see how many trials I have and with how many patients
-  * I can sign up a new patient with waver form
-  * I can connect to an iPulser device and operate it
+## treatments 
+As a registered and authorized user, I want to have the option to design a treatment
+  * I can create my own treatment
+  * I can update my treatments
+  * I can relate my treatment to a specific trial
+  * I can update a treatment
+  * I can delete a treatment
+  * I can try a treatment by assigning it to a device and operate the device from my page
+  
 
 
 
